@@ -26,10 +26,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Build test protos
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     let descriptor_file = out.join("descriptors.bin");
-    tonic_prost_build::configure()
-        .build_server(false)
+    prost_build::Config::new()
         .out_dir("tests/read_rows/google")
-        .compile_well_known_types(true)
+        .compile_well_known_types()
         .type_attribute(".", "#[serde_with::serde_as]")
         .type_attribute(".", "#[derive(serde::Serialize,serde::Deserialize)]")
         .type_attribute(".", "#[serde(rename_all = \"camelCase\")]")
